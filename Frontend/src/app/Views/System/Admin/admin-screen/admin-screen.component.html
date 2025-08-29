@@ -1,0 +1,10 @@
+<div class="layout-container" [class.sidebar-expanded]="isSidebarExpanded">
+	<app-admin-header (toggleSidebar)="onToggleSidebar()" [redirectUrl]="'/admin/dashboard'"></app-admin-header>
+
+	<app-admin-sidebar [isExpanded]="isSidebarExpanded" (toggleSidebar)="onToggleSidebar()">
+	</app-admin-sidebar>
+
+	<div class="main-content">
+		<router-outlet></router-outlet>
+	</div>
+</div>

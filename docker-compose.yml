@@ -1,0 +1,16 @@
+services:
+  backend:
+    build: ./Backend
+    ports:
+      - "7069:7069"   
+    environment:
+      - ASPNETCORE_URLS=http://+:7069
+    restart: always
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
+    restart: always
